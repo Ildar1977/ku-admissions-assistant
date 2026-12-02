@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#142d32">
+  <meta name="description" content="Помощник по поступлению в Kozybayev University. Программы, документы и официальные источники на русском и казахском языках.">
+  <title>Помощник абитуриента · Kozybayev University</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#assistant" data-i="skip">Перейти к чату</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#home" aria-label="Kozybayev University">
+        <span class="mark" aria-hidden="true">K</span><span>KOZYBAYEV<br><small>UNIVERSITY</small></span>
+      </a>
+      <nav aria-label="Разделы сайта" id="navigation">
+        <a href="#assistant" data-i="navChat">Помощник</a>
+        <a href="#programs" data-i="navPrograms">Программы</a>
+        <a href="#contacts" data-i="navContacts">Контакты</a>
+      </nav>
+      <div class="languages" aria-label="Язык интерфейса" id="languages">
+        <button type="button" data-lang="kk" lang="kk" aria-pressed="false">ҚАЗ</button>
+        <button type="button" data-lang="ru" lang="ru" aria-pressed="true">РУС</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="home">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-content">
+        <span class="eyebrow" data-i="kicker">Поступление в Kozybayev University</span>
+        <h1 id="title" data-i="title">Помощник абитуриента</h1>
+        <p data-i="description">Подберите программу, уточните условия приёма и составьте свой план поступления.</p>
+      </div>
+      <div class="hero-lines" aria-hidden="true"></div>
+    </section>
+    <div class="dashboard">
+      <section class="panel chat-panel" id="assistant" aria-labelledby="chat-title">
+        <div class="panel-head">
+          <div class="head-title"><span class="avatar" aria-hidden="true" data-i="ai">ИИ</span><div><h2 id="chat-title" data-i="chatTitle">Чат с помощником</h2><p id="mode" data-i="mode">Поиск по базе поступления</p></div></div>
+          <button class="quiet" id="reset" type="button" data-i="reset">Новый чат</button>
+        </div>
+        <div id="messages" class="messages" role="log" aria-live="polite" aria-relevant="additions text" tabindex="0" aria-label="Диалог"></div>
+        <div class="compose">
+          <div id="quick" class="quick" aria-label="Популярные вопросы"></div>
+          <form id="chat-form">
+            <label class="sr" for="question" data-i="question">Ваш вопрос</label>
+            <textarea id="question" name="question" rows="1" required maxlength="600" placeholder="Задайте вопрос о поступлении…"></textarea>
+            <button type="submit" class="send" data-i="send">Отправить</button>
+          </form>
+          <p class="hint" data-i="privacy">Не указывайте ИИН и данные документов.</p>
+        </div>
+      </section>
+      <aside class="sidebar" aria-label="План и официальные источники" id="sidebar">
+        <section class="panel plan" aria-labelledby="plan-title">
+          <div class="card-label"><h2 id="plan-title" data-i="plan">План поступления</h2><span id="plan-count" class="count" aria-live="polite">0 / 4</span></div>
+          <progress id="progress" max="4" value="0" aria-labelledby="plan-title"></progress>
+          <div id="checklist"></div>
+        </section>
+        <section class="panel resources" aria-labelledby="sources-title">
+          <h2 id="sources-title" data-i="sources">Официальные источники</h2>
+          <div id="links" class="resource-list"></div>
+        </section>
+      </aside>
+    </div>
+    <section class="panel catalog" id="programs" aria-labelledby="program-title">
+      <div class="catalog-intro">
+        <div><h2 id="program-title" data-i="programTitle">Подбор программ</h2><p data-i="programNote">Избранные программы бакалавриата. Набор на нужный год проверяйте в официальном перечне.</p></div>
+        <a id="all-programs" class="button secondary" target="_blank" rel="noopener" data-i="allPrograms">Программы набора</a>
+      </div>
+      <div class="filters">
+        <label><span data-i="searchLabel">Поиск по названию или коду</span><input id="program-search" type="search" autocomplete="off" placeholder="Например, 6B06102"></label>
+        <label><span data-i="fieldLabel">Направление</span><select id="program-field"></select></label>
+      </div>
+      <div id="program-list" class="program-list" aria-live="polite"></div>
+    </section>
+    <section class="contact" id="contacts" aria-labelledby="contact-title">
+      <div><h2 id="contact-title" data-i="contact">Приёмная комиссия</h2><p data-i="address">Петропавловск, ул. Пушкина, 86Б, ауд. 131</p></div>
+      <div class="contact-links"><a href="tel:+77152350009">+7 (7152) 35-00-09</a><a href="mailto:admission@ku.edu.kz">admission@ku.edu.kz</a></div>
+    </section>
+    <footer class="footer"><p data-i="disclaimer">Справочный сервис. Условия и сроки проверяйте на сайте университета.</p><span id="checked"></span></footer>
+  </main>
+</body>
+</html>
