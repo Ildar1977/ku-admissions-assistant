@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#161e32">
+  <meta name="description" content="Trenchwork сопоставляет требования работодателей с учебными материалами и показывает приоритетные разрывы в навыках.">
+  <title>Trenchwork · Анализ компетенций</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Trenchwork<small>University–Industry Bridge</small></span></a>
+      <span class="university">Kozybayev University</span>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <header class="hero">
+      <div><p class="eyebrow">INDUSTRY GAP ANALYZER</p><h1>Анализ разрывов<br>в компетенциях</h1><p class="hero-note">Сопоставьте требования работодателей с результатами обучения и найдите темы для обновления программы.</p></div>
+      <div class="hero-art" aria-hidden="true"><div class="shape s-one"></div><div class="shape s-two"></div><div class="shape s-three"></div><div class="shape s-four"></div><div class="shape s-five"></div></div>
+    </header>
+    <div class="toolbar print-hide">
+      <nav aria-label="Рабочая область">
+        <button type="button" id="matrix-tab" data-panel="matrix" aria-controls="matrix" aria-current="true">Матрица</button>
+        <button type="button" id="sources-tab" data-panel="sources" aria-controls="sources">Исходные материалы <span id="source-count"></span></button>
+        <button type="button" id="method-tab" data-panel="method" aria-controls="method">Методика</button>
+      </nav>
+      <div class="toolbar-actions"><button type="button" class="outline" id="reset">Загрузить демо</button><button type="button" class="primary" id="run">Запустить анализ</button></div>
+    </div>
+    <p id="notice" role="status" aria-live="polite"></p>
+
+    <section id="matrix" aria-labelledby="matrix-tab">
+      <div class="report-head">
+        <div><p class="section-label" id="data-label"></p><h2 id="report-title"></h2><p id="report-meta"></p></div>
+        <div class="exports print-hide"><button type="button" class="outline" id="csv">Скачать CSV</button><button type="button" class="outline" id="print">Печать / PDF</button></div>
+      </div>
+      <div class="summary" id="summary"></div>
+      <div class="layout">
+        <section class="panel grid-panel" aria-labelledby="result-title">
+          <div class="panel-head"><div><h3 id="result-title">Матрица компетенций</h3><p>Выберите навык, чтобы открыть доказательства.</p></div></div>
+          <div class="filters print-hide">
+            <label><span class="sr">Поиск навыка</span><input id="filter-text" type="search" placeholder="Поиск навыка"></label>
+            <label><span class="sr">Фильтр по покрытию</span><select id="filter-status"><option value="">Все статусы</option><option value="missing">Не найдено</option><option value="partial">Частичное покрытие</option><option value="covered">Покрыто</option></select></label>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th scope="col">Навык</th><th scope="col">Спрос</th><th scope="col">Покрытие</th><th scope="col" class="priority">Приоритет</th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <p class="footnote" id="matrix-foot"></p>
+        </section>
+        <aside class="panel details" id="details" aria-label="Доказательства и экспертная проверка"></aside>
+      </div>
+      <section id="print-report" aria-label="Доказательства отчёта"></section>
+    </section>
+
+    <section id="sources" hidden aria-labelledby="sources-tab">
+      <div class="report-head">
+        <div><h2>Материалы для сравнения</h2><p id="input-mode"></p></div>
+        <button type="button" class="outline" id="new-data">Начать с пустого набора</button>
+      </div>
+      <div class="panel headings" aria-label="Параметры анализа">
+        <label>Образовательная программа<input id="program" maxlength="120"></label>
+        <label>Целевая роль или сегмент рынка<input id="role" maxlength="120"></label>
+      </div>
+      <div class="source-grid" id="source-grid"></div>
+      <p role="status" id="source-error"></p>
+    </section>
+
+    <section id="method" hidden aria-labelledby="method-tab" class="panel methodology">
+      <h2>Как считается разрыв</h2>
+      <ol>
+        <li><strong>Навыки.</strong> Trenchwork распознаёт известные формулировки на русском, казахском и английском языках. Навыки вне словаря можно указать в источнике рынка отдельной строкой <code>Навыки: название, название</code>.</li>
+        <li><strong>Спрос.</strong> Число материалов рынка, в которых найден навык, делится на число всех загруженных материалов рынка. Один материал учитывается один раз для каждого навыка. Доля относится к этой выборке.</li>
+        <li><strong>Покрытие.</strong> Практическое задание с явным упоминанием даёт статус «Покрыто». Упоминание без признаков практики даёт «Частичное покрытие». При отсутствии совпадений выводится «Не найдено».</li>
+        <li><strong>Приоритет.</strong> Доля спроса в процентах умножается на 1 для отсутствующего навыка, на 0,5 для частичного покрытия и на 0 для покрытого навыка.</li>
+        <li><strong>Экспертиза.</strong> Проверьте фрагменты исходных материалов. Сохраните решение и комментарий по строке матрицы. Они включаются в CSV и печатный отчёт.</li>
+      </ol>
+      <p>Прямые совпадения зависят от полноты источников и формулировок. В демонаборе использованы учебные примеры, которые не отражают состояние конкретной программы или рынка.</p>
+    </section>
+    <footer><span>Trenchwork · Kozybayev University</span><span id="privacy">Входные тексты обрабатываются в браузере.</span></footer>
+  </main>
+</body>
+</html>

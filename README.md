@@ -36,3 +36,7 @@ npm start
 - [Правила приёма](https://ku.edu.kz/ru/page/view?id=8997)
 - [Бакалавриат](https://ku.edu.kz/ru/page/view?id=39)
 - [Перечень программ набора](https://ku.edu.kz/ru/page/view?id=1588)
+
+## Trenchwork · Industry Gap Analyzer
+
+[Открыть приложение](https://ildar1977.github.io/ku-admissions-assistant/trenchwork/) · [Методика, импорт и серверный режим](trenchwork-server/README.md)
